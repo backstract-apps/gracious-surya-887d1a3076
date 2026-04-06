@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: gracious-surya-887d1a3076-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-2e7938-coll-d087542d27244a629cacb51ff2202e98/ # e.g. /infallible-naveen-... gracious-surya-887d1a3076/
+  scaleTargetRef:
+    name: gracious-surya-887d1a3076-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: gracious-surya-887d1a3076-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
